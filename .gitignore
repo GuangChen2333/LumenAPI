@@ -1,0 +1,11 @@
+node_modules
+*.log
+.DS_Store
+/bin
+/frontend/dist
+/backend/internal/web/dist/*
+!/backend/internal/web/dist/.gitkeep
+
+# 私有文件,不进仓库
+/AGENTS.md
+/docs/design/

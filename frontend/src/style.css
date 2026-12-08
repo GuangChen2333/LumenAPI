@@ -1,0 +1,190 @@
+@import 'tailwindcss';
+
+:root {
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --surface-solid: #ffffff;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --line: rgba(0, 0, 0, 0.08);
+  --accent: #0071e3;
+  --accent-soft: rgba(0, 113, 227, 0.1);
+  --ok: #248a3d;
+  --warn: #b25000;
+  --bad: #d70015;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --surface: #1c1c1e;
+    --surface-solid: #1c1c1e;
+    --text: #f5f5f7;
+    --muted: #98989d;
+    --line: rgba(255, 255, 255, 0.1);
+    --accent: #2997ff;
+    --accent-soft: rgba(41, 151, 255, 0.16);
+    --ok: #30d158;
+    --warn: #ff9f0a;
+    --bad: #ff453a;
+    --shadow: none;
+  }
+}
+
+html, body, #app { min-height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.47;
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 纯色卡片,不用模糊和彩色背景 */
+.glass {
+  background: var(--surface);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.muted { color: var(--muted); }
+.mono { font-family: var(--mono); font-size: 13px; }
+
+.title-xl { font-size: 34px; line-height: 1.1; font-weight: 700; letter-spacing: -0.03em; }
+.title-lg { font-size: 24px; line-height: 1.2; font-weight: 650; letter-spacing: -0.022em; }
+.title-md { font-size: 17px; font-weight: 600; letter-spacing: -0.014em; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 38px; padding: 0 18px; border-radius: 999px; border: 0;
+  font: inherit; font-weight: 500; cursor: pointer;
+  background: var(--accent); color: #fff;
+  transition: transform .18s cubic-bezier(.2, .8, .2, 1), opacity .15s ease, background .2s ease;
+}
+.btn:hover { opacity: .9; }
+.btn:active { transform: scale(.97); }
+.btn.ghost { background: var(--accent-soft); color: var(--accent); }
+.btn.plain { background: transparent; color: var(--accent); padding: 0 10px; }
+.btn.destructive { background: #d70015; color: #fff; }
+.btn.sm { height: 30px; padding: 0 14px; font-size: 13px; }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+
+.input {
+  width: 100%; height: 44px; padding: 0 14px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--surface-solid); color: var(--text);
+  font: inherit; outline: none; transition: box-shadow .15s ease, border-color .15s ease;
+}
+.input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.input.mono { font-family: var(--mono); font-size: 13px; }
+.label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; color: var(--muted); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.table { width: 100%; font-size: 14px; border-collapse: collapse; white-space: nowrap; }
+.table th { text-align: left; font-weight: 500; font-size: 13px; color: var(--muted); padding: 12px 14px; }
+.table td { padding: 14px 14px; border-top: 1px solid var(--line); vertical-align: middle; }
+.table tbody tr { transition: background .15s ease; }
+.table tbody tr:hover { background: var(--accent-soft); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px;
+  border-radius: 999px; font-size: 12px; font-weight: 500;
+  background: var(--accent-soft); color: var(--accent); white-space: nowrap;
+}
+.chip.ok { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); }
+.chip.warn { background: color-mix(in srgb, var(--warn) 14%, transparent); color: var(--warn); }
+.chip.bad { background: color-mix(in srgb, var(--bad) 14%, transparent); color: var(--bad); }
+.chip.gray { background: var(--line); color: var(--muted); }
+
+/* 数据区块的淡入淡出,避免内容突然跳出 */
+.fade-enter-active { transition: opacity .3s ease, transform .35s cubic-bezier(.2, .8, .2, 1); }
+.fade-leave-active { transition: opacity .12s ease; }
+.fade-enter-from { opacity: 0; transform: translateY(8px); }
+.fade-leave-to { opacity: 0; }
+
+/* 切换页面:旧页面快速淡出,新页面淡入 */
+.page-enter-active { transition: opacity .25s ease; }
+.page-leave-active { transition: opacity .12s ease; }
+.page-enter-from, .page-leave-to { opacity: 0; }
+
+/* 页面里的卡片、标题和表格行依次浮现 */
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes row-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+main header, main .glass:not(.modal) { animation: rise .5s cubic-bezier(.2, .8, .2, 1) both; }
+main .glass:not(.modal):nth-child(2) { animation-delay: .06s; }
+main .glass:not(.modal):nth-child(3) { animation-delay: .12s; }
+main .glass:not(.modal):nth-child(4) { animation-delay: .18s; }
+main .glass:not(.modal):nth-child(n + 5) { animation-delay: .24s; }
+.table tbody tr { animation: row-in .35s ease both; }
+.table tbody tr:nth-child(2) { animation-delay: .03s; }
+.table tbody tr:nth-child(3) { animation-delay: .06s; }
+.table tbody tr:nth-child(4) { animation-delay: .09s; }
+.table tbody tr:nth-child(5) { animation-delay: .12s; }
+.table tbody tr:nth-child(6) { animation-delay: .15s; }
+.table tbody tr:nth-child(7) { animation-delay: .18s; }
+.table tbody tr:nth-child(8) { animation-delay: .21s; }
+.table tbody tr:nth-child(n + 9) { animation-delay: .24s; }
+
+/* 弹窗:淡入并轻微放大,关闭时反向。用 @starting-style 和 allow-discrete,不支持的浏览器直接显示 */
+.modal {
+  width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow: auto; padding: 28px; color: var(--text); background: var(--surface-solid); margin: auto;
+  opacity: 0; transform: translateY(14px) scale(.97);
+  transition: opacity .22s ease, transform .26s cubic-bezier(.2, .8, .2, 1), overlay .26s allow-discrete, display .26s allow-discrete;
+}
+.modal[open] { opacity: 1; transform: none; }
+@starting-style { .modal[open] { opacity: 0; transform: translateY(14px) scale(.97); } }
+.modal::backdrop {
+  background: rgba(0, 0, 0, 0); transition: background .26s ease, overlay .26s allow-discrete, display .26s allow-discrete;
+}
+.modal[open]::backdrop { background: rgba(0, 0, 0, 0.35); }
+@starting-style { .modal[open]::backdrop { background: rgba(0, 0, 0, 0); } }
+
+/* 卡片里的折叠区域展开时淡入 */
+details[open] > :not(summary) { animation: row-in .25s ease both; }
+
+/* 折叠标题前加一个箭头,展开时转向下。.label 把 summary 改成了块级,浏览器自带的三角会消失,
+   所以统一去掉自带的,全部用这个 */
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before {
+  content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 9px; vertical-align: 2px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; opacity: .55;
+  transform: rotate(-45deg); transition: transform .15s ease, opacity .15s ease;
+}
+summary:hover::before { opacity: .9; }
+details[open] > summary::before { transform: rotate(45deg); }
+
+.check {
+  appearance: none; margin: 0; width: 18px; height: 18px; flex-shrink: 0; cursor: pointer;
+  display: inline-grid; place-content: center; border-radius: 6px;
+  border: 1.5px solid color-mix(in srgb, var(--muted) 60%, transparent); background: var(--surface-solid);
+  transition: background .15s ease, border-color .15s ease, transform .1s ease;
+}
+.check::after {
+  content: ''; width: 9px; height: 5px; border-left: 2px solid #fff; border-bottom: 2px solid #fff;
+  transform: translateY(-1px) rotate(-45deg) scale(0); transition: transform .12s ease;
+}
+.check:checked { background: var(--accent); border-color: var(--accent); }
+.check:checked::after { transform: translateY(-1px) rotate(-45deg) scale(1); }
+.check:active { transform: scale(.9); }
+
+.switch {
+  appearance: none; width: 42px; height: 26px; border-radius: 999px; background: var(--line);
+  position: relative; cursor: pointer; transition: background .2s ease; border: 0; margin: 0; flex-shrink: 0;
+}
+.switch::after {
+  content: ''; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .2s ease;
+}
+.switch:checked { background: var(--ok); }
+.switch:checked::after { transform: translateX(16px); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

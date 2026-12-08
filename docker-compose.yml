@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: lumen
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?请在 .env 里设置 POSTGRES_PASSWORD}
+      POSTGRES_DB: lumen
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lumen"]
+      interval: 5s
+      retries: 10
+
+  lumen:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      LUMEN_DATABASE_URL: postgres://lumen:${POSTGRES_PASSWORD}@postgres:5432/lumen?sslmode=disable
+      LUMEN_JWT_SECRET: ${LUMEN_JWT_SECRET:?请在 .env 里设置 LUMEN_JWT_SECRET}
+      LUMEN_ADMIN_EMAIL: ${LUMEN_ADMIN_EMAIL:-}
+      LUMEN_ADMIN_PASSWORD: ${LUMEN_ADMIN_PASSWORD:-}
+      LUMEN_TZ: ${LUMEN_TZ:-Asia/Shanghai}
+
+volumes:
+  pgdata:
